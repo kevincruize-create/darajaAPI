@@ -11,7 +11,7 @@ app.use(express.json());
   const fetchData = async (ID, offer_data, type_data, latd_data, longt_data) => {
     try {
 
-      const response = await fetch("http://forexapi.atwebpages.com/offers/confirm_game.php", {
+      const response = await fetch("http://rocketietest.getenjoyment.net/Farmnet/Offer/Place_offer.php", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
