@@ -11,7 +11,7 @@ app.use(express.json());
   const fetchData = async (notf_data, phone_data) => {
     try {
 
-      const response = await fetch("http://forexapi.atwebpages.com/offers/confirm_game.php", {
+      const response = await fetch("http://rocketietest.getenjoyment.net/Farmnet/Login/Log_in.php", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
