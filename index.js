@@ -27,6 +27,8 @@ const personal_info = require('./farmnet/Log_in/Personal_info')
 const Display_offers = require('./farmnet/Offers/Display_offers_fn')
 const my_offer = require('./farmnet/Offers/My_offer')
 const post_offer = require('./farmnet/Offers/Post_offer')
+const delete_offer = require('./farmnet/Offers/Delete_offer')
+const edit_offer = require('./farmnet/Offers/Edit_post')
 
 const io = new Server(server, {
   cors: {
@@ -41,6 +43,8 @@ personal_info(app)
 Display_offers(app)
 my_offer(app)
 post_offer(app)
+delete_offer(app)
+edit_offer(app)
 
 app.get("/", (req, res) => {
   res.status(200).send("OK");
