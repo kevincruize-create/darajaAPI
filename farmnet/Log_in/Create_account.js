@@ -1,115 +1,66 @@
-
 const express = require('express');
+//const app = express();
+
 
 const process = (app) => {
+app.use(express.json());
+//const myID = 38
+//const user_ID = 0
+//const amount = 0
 
-    app.use(express.json());
+  const fetchData = async (full_name, bn, noft_data, phone_data, county, acc_type, WA) => {
+    try {
 
-    const fetchData = async (
-        full_name,
-        bn,
-        noft_data,
-        phone_data,
-        county,
-        acc_type,
-        WA
-    ) => {
+      const response = await fetch("http://rocketietest.getenjoyment.net/Farmnet/Login/Create_account.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            fullName: full_name,
+            business_name: bn,
+            notf: notf_data,
+            phone: phone_data,
+            current_county: county,
+            account_type: acc_type,
+            whatsapp: WA
+        }),
+      });
 
-        const response = await fetch(
-            "https://rocketietest.getenjoyment.net/Farmnet/Login/Create_account.php",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    fullName: full_name,
-                    business_name: bn,
-                    notf: noft_data,
-                    phone: phone_data,
-                    current_county: county,
-                    account_type: acc_type,
-                    whatsapp: WA
-                }),
-                signal: AbortSignal.timeout(30000)
-            }
-        );
+      const data = await response.json();
 
-        const responseText = await response.text();
+      return data;
 
-        console.log("PHP STATUS:", response.status);
-        console.log("PHP RESPONSE:", responseText);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
-        if (!response.ok) {
-            throw new Error(
-                `PHP server returned HTTP ${response.status}: ${responseText}`
-            );
-        }
+  app.post("/farmnet_create_account", async (req, res) => {
 
-        let data;
+    const { fullName, business_name, notf, phone, current_county, account_type, whatsapp } = req.body;
+       if (!fullName || !phone || !current_county || !account_type || !whatsapp ) {
+           return console.log('missing credentials');
+       }
 
-        try {
-            data = JSON.parse(responseText);
-        } catch (error) {
-            throw new Error(
-                "PHP returned invalid JSON: " + responseText
-            );
-        }
+  const full_name  = fullName.toString();
+  const bn  = business_name.toString();
+  const noft_data  = notf.toString();
+  const phone_data  = phone.toString();
+  const county  = current_county.toString();
+  const acc_type  = account_type.toString();
+  const WA  = whatsapp.toString();
+ 
+ 
+    
+    const data = await fetchData(full_name, bn, noft_data, phone_data, county, acc_type, WA);   // call your function
 
-        return data;
-    };
+    res.json(data);                   // send to browser
+
+  });
 
 
-    app.post("/farmnet_create_account", async (req, res) => {
+}
 
-        try {
-
-            const {
-                fullName,
-                business_name,
-                notf,
-                phone,
-                current_county,
-                account_type,
-                whatsapp
-            } = req.body;
-
-            cosole.log('data',    fullName,
-                business_name,
-                notf,
-                phone,
-                current_county,
-                account_type,
-                whatsapp)
-
-            // Send details to PHP
-            const data = await fetchData(
-                String(fullName),
-                String(business_name || ''),
-                String(notf || ''),
-                String(phone),
-                String(current_county),
-                String(account_type),
-                String(whatsapp)
-            );
-
-            console.log("Account creation result:", data);
-
-            return res.status(200).json(data);
-
-        } catch (error) {
-
-            console.error("ACCOUNT CREATION ERROR:", error);
-
-            return res.status(502).json({
-                message: "Account creation failed",
-                error: error.message
-            });
-
-        }
-
-    });
-
-};
 
 module.exports = process;
