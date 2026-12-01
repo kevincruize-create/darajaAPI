@@ -23,6 +23,7 @@ const server = http.createServer(app);
 const log_in = require('./farmnet/Log_in/Log_in')
 const create_account = require('./farmnet/Log_in/Create_account')
 const personal_info = require('./farmnet/Log_in/Personal_info')
+const edit_info = require('./farmnet/Log_in/Edit_profile')
 
 const Display_offers = require('./farmnet/Offers/Display_offers_fn')
 const my_offer = require('./farmnet/Offers/My_offer')
@@ -39,6 +40,7 @@ const io = new Server(server, {
 log_in(app)
 create_account(app)
 personal_info(app)
+edit_info(app)
 
 Display_offers(app)
 my_offer(app)
