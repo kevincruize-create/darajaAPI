@@ -1,59 +1,47 @@
 const express = require('express');
-//const app = express();
-
 
 const process = (app) => {
-app.use(express.json());
-//const myID = 38
-//const user_ID = 0
-//const amount = 0
+  app.use(express.json());
 
-  const fetchData = async (ID, my_name, phone_data, acc_type, WA) => {
+  const fetchData = async (payload) => {
     try {
-
-      const response = await fetch("http://rocketietest.getenjoyment.net/Farmnet/Login/Edit_profile.php", {
+      const response = await fetch("http://getenjoyment.net", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "Accept": "application/json"
         },
-        body: JSON.stringify({
-          myID: ID,
-          myname: my_name,
-          phone_num: phone_data,
-          whatsapp: WA,
-          set_type: acc_type
-        }),
+        body: JSON.stringify(payload),
       });
 
-      const data = await response.json();
+      const rawText = await response.text();
 
-      return data;
-
+      try {
+        return { status: response.status, body: JSON.parse(rawText) };
+      } catch (parseErr) {
+        console.error("PHP returned non-JSON:", rawText);
+        return {
+          status: 502,
+          body: {
+            success: false,
+            message: "Invalid response from PHP server.",
+            debug: rawText
+          }
+        };
+      }
     } catch (error) {
-      console.error(error);
+      console.error("Node fetch error:", error);
+      return {
+        status: 500,
+        body: { success: false, message: "Failed to reach PHP server." }
+      };
     }
   };
 
   app.post("/farmnet_edit_account", async (req, res) => {
-
-    const { myID, myname, phone_num, whatsapp, set_type } = req.body;
-  
-  const ID  = myID.toString();
-  const my_name  = myname.toString();
-  const phone_data  = phone_num.toString();
-  const acc_type  = set_type.toString();
-  const WA  = whatsapp.toString();
- 
- 
-    
-    const data = await fetchData(ID, my_name, phone_data, acc_type, WA);   // call your function
-
-    res.json(data);                   // send to browser
-
+    const result = await fetchData(req.body);
+    res.status(result.status).json(result.body);
   });
-
-
-}
-
+};
 
 module.exports = process;
