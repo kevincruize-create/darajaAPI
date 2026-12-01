@@ -74,7 +74,13 @@ const process = (app) => {
                 whatsapp
             } = req.body;
 
-           
+            cosole.log('data',    fullName,
+                business_name,
+                notf,
+                phone,
+                current_county,
+                account_type,
+                whatsapp)
 
             // Send details to PHP
             const data = await fetchData(
