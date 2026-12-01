@@ -11,7 +11,7 @@ app.use(express.json());
   const fetchData = async (id) => {
     try {
 
-      const response = await fetch("http://rocketietest.getenjoyment.net/Farmnet/Offer/Edit_offer.php", {
+      const response = await fetch("http://rocketietest.getenjoyment.net/Farmnet/Offer/Delete_offer.php", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
