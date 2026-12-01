@@ -39,7 +39,7 @@ app.use(express.json());
   app.post("/farmnet_create_account", async (req, res) => {
 
     const { fullName, business_name, notf, phone, current_county, account_type, whatsapp } = req.body;
-       if (!fullName || !business_name || !notf || !phone || !current_county || !account_type || !whatsapp ) {
+       if (!fullName || !phone || !current_county || !account_type || !whatsapp ) {
            return console.log('missing credentials');
        }
 
