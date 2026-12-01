@@ -19,7 +19,7 @@ app.use(express.json());
         body: JSON.stringify({
             fullName: full_name,
             business_name: bn,
-            notf: notf_data,
+            notf: noft_data,
             phone: phone_data,
             current_county: county,
             account_type: acc_type,
