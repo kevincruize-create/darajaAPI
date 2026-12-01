@@ -74,20 +74,7 @@ const process = (app) => {
                 whatsapp
             } = req.body;
 
-            // Validate required fields
-            if (
-                !fullName ||
-                !phone ||
-                !current_county ||
-                !account_type ||
-                !whatsapp
-            ) {
-
-                return res.status(400).json({
-                    message: "Missing required credentials"
-                });
-
-            }
+           
 
             // Send details to PHP
             const data = await fetchData(
