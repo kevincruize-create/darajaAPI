@@ -5,7 +5,7 @@ const process = (app) => {
 
   const fetchData = async (payload) => {
     try {
-      const response = await fetch("http://getenjoyment.net", {
+      const response = await fetch("http://rocketietest.getenjoyment.net/Farmnet/Login/Edit_profile.php", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
