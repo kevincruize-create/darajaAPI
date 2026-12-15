@@ -31,6 +31,11 @@ const post_offer = require('./farmnet/Offers/Post_offer')
 const delete_offer = require('./farmnet/Offers/Delete_offer')
 const edit_offer = require('./farmnet/Offers/Edit_post')
 
+//notifications
+const upvote_notf = require("./MCA/Upvote_notification/TestNotification");
+const post_notf = require("./MCA/Post_notification/TestNotification");
+const comment_notf = require("./MCA/Comment_notification/TestNotification");
+
 const io = new Server(server, {
   cors: {
     origin: "*",
@@ -47,6 +52,10 @@ my_offer(app)
 post_offer(app)
 delete_offer(app)
 edit_offer(app)
+
+upvote_notf(app)
+post_notf(app)
+comment_notf(app)
 
 app.get("/", (req, res) => {
   res.status(200).send("OK");
