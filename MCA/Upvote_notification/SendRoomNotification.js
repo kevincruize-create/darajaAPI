@@ -77,7 +77,7 @@ async function sendRoomNotification(message, token_ID) {
 
         tokens,
 
-        "Hello Gamer!!",
+        "Your Post got an Upvote",
 
         notificationMessage,
 
