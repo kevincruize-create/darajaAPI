@@ -13,7 +13,7 @@ async function sendRoomNotification(message, token_ID) {
     );
 
     const response = await axios.get(
-      "https://forexapi.atwebpages.com/offers/Display_specific_notf.php",
+      "https://rocketietest.getenjoyment.net/MCA/Notifications/Upvote_notf.php",
       {
         params: {
            token_ID
