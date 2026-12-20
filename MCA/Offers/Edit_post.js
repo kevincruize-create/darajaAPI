@@ -31,7 +31,7 @@ app.use(express.json());
     }
   };
 
-  app.post("/edit_post", async (req, res) => {
+  app.post("/edit_mca_post", async (req, res) => {
 
     const {  offer_ID, offer } = req.body;
        if ( !offer ) {
