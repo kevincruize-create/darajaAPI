@@ -36,11 +36,35 @@ const upvote_notf = require("./MCA/Upvote_notification/TestNotification");
 const post_notf = require("./MCA/Post_notification/TestNotification");
 const comment_notf = require("./MCA/Comment_notification/TestNotification");
 
+//log in
+const log_in_mca = require("./MCA/Log_in/Log_in");
+const create_acc_mca = require("./MCA/Log_in/Create_account");
+
+//offer
+const Display_offers_mca = require('./MCA/Offers/Display_offers')
+//const my_offer_mca = require('./MCA/Log_in/Log_in')
+const post_offer_mca = require('./MCA/Offers/post_offer')
+const delete_offer_mca = require('./MCA/Offers/delete_post')
+const edit_offer_mca = require('./MCA/Offers/Edit_post')
+const upvote_mca = require('./MCA/Offers/Upvote')
+
+
 const io = new Server(server, {
   cors: {
     origin: "*",
   },
 });//
+
+//mca
+log_in_mca(app)
+create_acc_mca(app)
+
+//mca offer
+Display_offers_mca(app)
+post_offer_mca(app)
+delete_offer_mca(app)
+edit_offer_mca(app)
+upvote_mca(app)
 
 log_in(app)
 create_account(app)
