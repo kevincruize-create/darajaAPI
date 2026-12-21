@@ -42,7 +42,7 @@ const create_acc_mca = require("./MCA/Log_in/Create_account");
 
 //offer
 const Display_offers_mca = require('./MCA/Offers/Display_offers')
-//const my_offer_mca = require('./MCA/Log_in/Log_in')
+const my_offer_mca = require('./MCA/Offers/Display_my_offers.js')
 const post_offer_mca = require('./MCA/Offers/post_offer')
 const delete_offer_mca = require('./MCA/Offers/delete_post')
 const edit_offer_mca = require('./MCA/Offers/Edit_post')
@@ -65,6 +65,7 @@ post_offer_mca(app)
 delete_offer_mca(app)
 edit_offer_mca(app)
 upvote_mca(app)
+my_offer_mca(app)
 
 log_in(app)
 create_account(app)
