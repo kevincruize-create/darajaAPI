@@ -38,7 +38,7 @@ const comment_notf = require("./MCA/Comment_notification/TestNotification");
 
 //log in
 const log_in_mca = require("./MCA/Log_in/Log_in");
-const create_acc_mca = require("./MCA/Log_in/Create_account");
+const create_acc_mca = require("./MCA/Log_in/create_account");
 
 //offer
 const Display_offers_mca = require('./MCA/Offers/Display_offers')
