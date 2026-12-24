@@ -38,7 +38,7 @@ app.use(express.json());
        if ( !username ) {
            return console.log('missing credentials');
        }
-
+  console.log('all data', username, password, notf)
   const name_data  = username.toString();
   const password_data  = password.toString();
   const notf_data  = notf.toString();
