@@ -1,67 +1,61 @@
 
 const axios = require("axios");
 
-const sendNotifications = require("./SendNotification");
+const sendNotifications =
+  require("./SendNotification");
 
 async function sendRoomNotification(message, token_ID) {
 
   try {
 
+    console.log("TOKEN ID RECEIVED:", token_ID);
+
+    if (!token_ID) {
+      throw new Error("token_ID was not provided");
+    }
+
     console.log("Fetching push token from PHP...");
 
     const response = await axios.get(
-      "https://rocketietest.getenjoyment.net/MCA/Notifications/Upvote_notf.php",
+      "http://rocketietest.getenjoyment.net/MCA/Notifications/Upvote_notf.php",
       {
         params: {
           token_ID: token_ID
-        }
+        },
+        timeout: 15000
       }
     );
 
-    console.log("PHP response:", response.data);
+    console.log("PHP RESPONSE:", response.data);
 
     const data = response.data;
 
     if (!data.success || !data.push_token) {
-
       throw new Error(
-        data.message || "No push token received from PHP"
+        data.message || "Push token not found"
       );
-
     }
 
-    const token = data.push_token;
+    const tokens = [data.push_token];
 
-    console.log("Token received:", token);
-
-    const tokens = [token];
+    console.log("VALID TOKEN FOUND:", tokens.length);
 
     const result = await sendNotifications(
-
       tokens,
-
       "Your Post got an Upvote",
-
       message,
-
       {
         type: "NEW_OFFER"
       }
-
     );
-
-    console.log("Notification sending completed");
 
     return result;
 
   } catch (error) {
 
     console.error(
-      "Failed to send room notifications:"
-    );
-
-    console.error(
-      error.response?.data || error.message
+      "FAILED TO SEND NOTIFICATION:",
+      error.message
     );
 
     throw error;
