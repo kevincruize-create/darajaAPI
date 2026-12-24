@@ -1,85 +1,52 @@
-const sendRoomNotification =
-  require("./SendRoomNotification");
+const sendRoomNotification = require("./SendRoomNotification");
 
 function TestNotification(app) {
+  app.post("/test-notification-upvote", async (req, res) => {
+    console.log("================================");
+    console.log("TEST NOTIFICATION REQUEST RECEIVED");
+    console.log("================================");
 
-  app.post(
-    "/test-notification-upvote",
-    async (req, res) => {
+    try {
+      // Get message and token_ID sent by React
+      const { message, token_ID } = req.body;
 
-      console.log(
-        "================================"
-      );
+      console.log("Message received from React:", message);
+      console.log("token_ID received from React:", token_ID);
 
-      console.log(
-        "TEST NOTIFICATION REQUEST RECEIVED"
-      );
-
-      console.log(
-        "================================"
-      );
-
-      try {
-
-        // Get the complete message sent by React
-        const message = req.body.message;
-
-        console.log(
-          "Message received from React:",
-          message
-        );
-
-        // Make sure message exists
-        if (!message) {
-
-          return res.status(400).json({
-            success: false,
-            message:
-              "Notification message is missing"
-          });
-        }
-
-        // Send the exact message to Expo
-        const result =
-          await sendRoomNotification(
-            message
-          );
-
-        res.status(200).json({
-
-          success: true,
-
-          message:
-            "Notifications sent successfully",
-
-          result
-
-        });
-
-      } catch (error) {
-
-        console.error(
-          "TEST NOTIFICATION ERROR:"
-        );
-
-        console.error(error);
-
-        res.status(500).json({
-
+      // Validate both message and token_ID
+      if (!message) {
+        return res.status(400).json({
           success: false,
-
-          message:
-            "Failed to send notifications",
-
-          error:
-            error.message
-
+          message: "Notification message is missing"
         });
-
       }
 
+      if (token_ID === undefined || token_ID === null || token_ID === "") {
+        return res.status(400).json({
+          success: false,
+          message: "token_ID is missing"
+        });
+      }
+
+      // Pass BOTH message and token_ID to sendRoomNotification
+      const result = await sendRoomNotification(message, token_ID);
+
+      res.status(200).json({
+        success: true,
+        message: "Notifications sent successfully",
+        result
+      });
+    } catch (error) {
+      console.error("TEST NOTIFICATION ERROR:");
+      console.error(error);
+
+      res.status(500).json({
+        success: false,
+        message: "Failed to send notifications",
+        error: error.message
+      });
     }
-  );
+  });
 }
 
 module.exports = TestNotification;
