@@ -1,86 +1,63 @@
+
 const sendRoomNotification =
   require("./SendRoomNotification");
 
 function TestNotification(app) {
 
   app.post(
-    "/test-notification",
+    "/test-notification-upvote",
     async (req, res) => {
 
-      console.log(
-        "================================"
-      );
-
-      console.log(
-        "TEST NOTIFICATION REQUEST RECEIVED"
-      );
-
-      console.log(
-        "================================"
-      );
+      console.log("================================");
+      console.log("TEST NOTIFICATION REQUEST");
+      console.log("================================");
 
       try {
 
-        // Get the complete message sent by React
-        const message = req.body.message;
+        const message = req.body?.message;
+        const token_ID = req.body?.token_ID;
 
-        console.log(
-          "Message received from React:",
-          message
-        );
+        console.log("Message:", message);
+        console.log("Token ID:", token_ID);
 
-        // Make sure message exists
         if (!message) {
-
           return res.status(400).json({
             success: false,
-            message:
-              "Notification message is missing"
+            message: "Notification message is missing"
           });
         }
 
-        // Send the exact message to Expo
-        const result =
-          await sendRoomNotification(
-            message
-          );
+        if (!token_ID) {
+          return res.status(400).json({
+            success: false,
+            message: "Token ID is missing"
+          });
+        }
 
-        res.status(200).json({
+        const result = await sendRoomNotification(
+          message,
+          token_ID
+        );
 
+        return res.status(200).json({
           success: true,
-
-          message:
-            "Notifications sent successfully",
-
+          message: "Notifications sent successfully",
           result
-
         });
 
       } catch (error) {
 
-        console.error(
-          "TEST NOTIFICATION ERROR:"
-        );
+        console.error("TEST NOTIFICATION ERROR:", error);
 
-        console.error(error);
-
-        res.status(500).json({
-
+        return res.status(500).json({
           success: false,
-
-          message:
-            "Failed to send notifications",
-
-          error:
-            error.message
-
+          message: "Failed to send notifications",
+          error: error.message
         });
 
       }
-
     }
   );
 }
 
-module.exports =
-  TestNotification;
+module.exports = TestNotification;
