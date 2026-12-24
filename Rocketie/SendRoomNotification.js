@@ -1,65 +1,52 @@
 
-const axios = require("axios");
+const sendRoomNotification =
+  require("./SendRoomNotification");
 
-const sendNotifications =
-  require("./SendNotification");
+function TestNotification(app) {
 
-async function sendRoomNotification(message, token_ID) {
+  app.post("/test-notification-upvote", async (req, res) => {
 
-  try {
+    try {
 
-    console.log("TOKEN ID RECEIVED:", token_ID);
+      const message = req.body.message;
+      const token_ID = req.body.token_ID;
 
-    if (!token_ID) {
-      throw new Error("token_ID was not provided");
-    }
+      console.log("MESSAGE:", message);
+      console.log("TOKEN ID:", token_ID);
 
-    console.log("Fetching push token from PHP...");
+      if (!message || !token_ID) {
 
-    const response = await axios.get(
-      "http://rocketietest.getenjoyment.net/MCA/Notifications/Upvote_notf.php",
-      {
-        params: {
-          token_ID: token_ID
-        },
-        timeout: 15000
+        return res.status(400).json({
+          success: false,
+          message: "Message or token_ID missing",
+          received: req.body
+        });
+
       }
-    );
 
-    console.log("PHP RESPONSE:", response.data);
-
-    const data = response.data;
-
-    if (!data.success || !data.push_token) {
-      throw new Error(
-        data.message || "Push token not found"
+      const result = await sendRoomNotification(
+        message,
+        token_ID
       );
+
+      return res.json({
+        success: true,
+        result: result
+      });
+
+    } catch (error) {
+
+      console.error("NOTIFICATION ERROR:", error);
+
+      return res.status(500).json({
+        success: false,
+        error: error.message
+      });
+
     }
 
-    const tokens = [data.push_token];
+  });
 
-    console.log("VALID TOKEN FOUND:", tokens.length);
-
-    const result = await sendNotifications(
-      tokens,
-      "Your Post got an Upvote",
-      message,
-      {
-        type: "NEW_OFFER"
-      }
-    );
-
-    return result;
-
-  } catch (error) {
-
-    console.error(
-      "FAILED TO SEND NOTIFICATION:",
-      error.message
-    );
-
-    throw error;
-  }
 }
 
-module.exports = sendRoomNotification;
+module.exports = TestNotification;
