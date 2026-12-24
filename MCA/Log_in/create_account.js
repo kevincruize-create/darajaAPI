@@ -35,7 +35,7 @@ app.use(express.json());
   app.post("/mca_create_acc", async (req, res) => {
 
     const { name, notf, password } = req.body;
-       if ( !phone ) {
+       if ( !name ) {
            return console.log('missing credentials');
        }
 
