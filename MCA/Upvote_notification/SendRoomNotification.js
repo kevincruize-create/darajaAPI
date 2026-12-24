@@ -1,110 +1,85 @@
+
 const axios = require("axios");
 
-const sendNotifications =
-  require("./SendNotification");
-
+const sendNotifications = require("./SendNotification");
 
 async function sendRoomNotification(message, token_ID) {
 
   try {
 
-    console.log(
-      "Fetching push tokens from PHP..."
-    );
+    console.log("Fetching push tokens from PHP...");
 
     const response = await axios.get(
       "http://rocketietest.getenjoyment.net/MCA/Notifications/Upvote_notf.php",
       {
         params: {
-           token_ID
-        }
+          token_ID
+        },
+        timeout: 15000
       }
     );
 
-    console.log(
-      "PHP response:",
-      response.data
-    );
+    console.log("PHP response:", response.data);
 
+    // Extract the push token directly from PHP
     const users = response.data;
 
-    if (!Array.isArray(users)) {
+    let tokens = [];
 
-      throw new Error(
-        "PHP did not return an array of users"
-      );
+    if (Array.isArray(users)) {
+
+      tokens = users
+        .map(user => user.push_token)
+        .filter(Boolean);
+
+    } else if (users && users.push_token) {
+
+      // PHP returned a single object
+      tokens = [users.push_token];
+
     }
 
-    console.log(
-      "Users received:",
-      users.length
-    );
-
-
-    const tokens = users
-      .map(
-        user => user.push_token
-      )
-      .filter(Boolean);
-
-
-    console.log(
-      "Tokens found:",
-      tokens.length
-    );
-
+    console.log("Tokens found:", tokens.length);
 
     if (tokens.length === 0) {
 
-      throw new Error(
-        "No push tokens were found"
-      );
+      throw new Error("No valid push tokens found");
+
     }
 
+    console.log("Notification message:", message);
 
-    // This is the EXACT message from React
-    const notificationMessage = message;
+    // Send notification through Expo
+    const result = await sendNotifications(
 
+      tokens,
 
-    console.log(
-      "Notification message:",
-      notificationMessage
+      "Your Post got an Upvote",
+
+      message,
+
+      {
+        type: "NEW_OFFER"
+      }
+
     );
 
-
-    const result =
-      await sendNotifications(
-
-        tokens,
-
-        "Your Post got an Upvote",
-
-        notificationMessage,
-
-        {
-          type: "NEW_OFFER"
-        }
-
-      );
-
+    console.log("NOTIFICATION PROCESS COMPLETED");
 
     return result;
 
   } catch (error) {
 
-    console.error(
-      "Failed to send room notifications:"
-    );
+    console.error("Failed to send room notifications:");
 
     console.error(
-      error.response?.data ||
-      error.message
+      error.response?.data || error.message
     );
 
     throw error;
+
   }
+
 }
 
-
-module.exports =
-  sendRoomNotification;
+module.exports = sendRoomNotification;
