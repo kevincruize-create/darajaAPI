@@ -38,7 +38,7 @@ app.use(express.json());
   app.post("/post_mca_comment", async (req, res) => {
 
     const { user_ID, comment, postID } = req.body;
-       if (!user_ID || !offer || !type  ) {
+       if (!user_ID || !comment || !postID ) {
            return console.log('missing credentials');
        }
 
