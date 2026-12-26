@@ -86,7 +86,7 @@ edit_offer(app)
 
 //comments
  comment(app)
- del_commentI(app)
+ del_comment(app)
  disp_comment(app)
 
 upvote_notf(app)
