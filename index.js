@@ -35,6 +35,7 @@ const edit_offer = require('./farmnet/Offers/Edit_post')
 const upvote_notf = require("./MCA/Upvote_notification/TestNotification");
 const post_notf = require("./MCA/Post_notification/TestNotification");
 const comment_notf = require("./MCA/Comment_notification/TestNotification");
+const update_notf = require("./MCA/Log_in/Update_notf");
 
 //log in
 const log_in_mca = require("./MCA/Log_in/Log_in");
@@ -92,6 +93,7 @@ edit_offer(app)
 upvote_notf(app)
 post_notf(app)
 comment_notf(app)
+update_notf(app)
 
 app.get("/", (req, res) => {
   res.status(200).send("OK");
