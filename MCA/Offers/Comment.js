@@ -8,7 +8,7 @@ app.use(express.json());
 //const user_ID = 0
 //const amount = 0
 
-  const fetchData = async (ID, offer_data) => {
+  const fetchData = async (ID, offer_data, post_ID) => {
     try {
 
       const response = await fetch("http://rocketietest.getenjoyment.net/MCA/Offers/Comments/Add_comment.php", {
@@ -21,7 +21,7 @@ app.use(express.json());
 
             offer: offer_data,
 
-         
+            post_ID
 
         }),
       });
@@ -37,19 +37,19 @@ app.use(express.json());
 
   app.post("/post_mca_comment", async (req, res) => {
 
-    const { user_ID, comment } = req.body;
+    const { user_ID, comment, postID } = req.body;
        if (!user_ID || !offer || !type  ) {
            return console.log('missing credentials');
        }
 
   const ID  = user_ID.toString();
-  const offer_data  = offer.comment();
-
+  const offer_data  = offer.toString();
+  const post_ID  = postID.toString();
 
  
  
     
-    const data = await fetchData(ID, offer_data);   // call your function
+    const data = await fetchData(ID, offer_data, post_ID);   // call your function
 
     res.json(data);                   // send to browser
 
