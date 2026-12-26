@@ -3,7 +3,7 @@ const axios = require("axios");
 
 const sendNotifications = require("./SendNotification");
 
-async function sendRoomNotification(message, token_ID) {
+async function sendRoomNotification(message, token_ID, title) {
 
   try {
 
@@ -54,7 +54,7 @@ async function sendRoomNotification(message, token_ID) {
 
       tokens,
 
-      "Your Post got a Comment",
+      title,
 
       message,
 
