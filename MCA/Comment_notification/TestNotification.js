@@ -8,7 +8,7 @@ function TestNotification(app) {
 
     try {
       // Get message and token_ID sent by React
-      const { message, token_ID } = req.body;
+      const { message, token_ID, title } = req.body;
 
       console.log("Message received from React:", message);
       console.log("token_ID received from React:", token_ID);
