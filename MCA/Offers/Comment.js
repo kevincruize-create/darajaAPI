@@ -43,7 +43,7 @@ app.use(express.json());
        }
 
   const ID  = user_ID.toString();
-  const offer_data  = offer.toString();
+  const offer_data  = comment.toString();
   const post_ID  = postID.toString();
 
  
