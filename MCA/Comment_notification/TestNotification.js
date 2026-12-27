@@ -8,7 +8,14 @@ function TestNotification(app) {
 
     try {
       // Get message and token_ID sent by React
-      const { message, token_ID, title } = req.body;
+      // Get message, token_ID, and title sent by React
+const { message, token_ID, title } = req.body;
+
+// ... existing validation ...
+
+// Pass message, token_ID, AND title to sendRoomNotification
+const result = await sendRoomNotification(message, token_ID, title || "New Notification");
+
 
       console.log("Message received from React:", message);
       console.log("token_ID received from React:", token_ID);
