@@ -14,7 +14,7 @@ const { message, token_ID, title } = req.body;
 // ... existing validation ...
 
 // Pass message, token_ID, AND title to sendRoomNotification
-const result = await sendRoomNotification(message, token_ID, title || "New Notification");
+
 
 
       console.log("Message received from React:", message);
@@ -36,7 +36,7 @@ const result = await sendRoomNotification(message, token_ID, title || "New Notif
       }
 
       // Pass BOTH message and token_ID to sendRoomNotification
-      const result = await sendRoomNotification(message, token_ID);
+      const result = await sendRoomNotification(message, token_ID, title || "New Notification");
 
       res.status(200).json({
         success: true,
