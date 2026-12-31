@@ -31,22 +31,22 @@ app.use(express.json());
     }
   };
 
-  app.post("/display_mca_votes", async (req, res) => {
+app.post("/display_mca_votes", async (req, res) => {
+  try {
+    const name = req.body.name || "";
 
-    const { name } = req.body;
-        if (!name) {
-          return console.log('missing credentials');
-       }
+    const data = await fetchData(name);
 
-  const name_data  = name.toString();
+    res.json(data);
 
+  } catch (error) {
+    console.error("Error displaying MCA votes:", error);
 
-    
-    const data = await fetchData(name_data);   // call your function
-
-    res.json(data);                   // send to browser
-
-  });
+    res.status(500).json({
+      error: "Failed to fetch MCA votes"
+    });
+  }
+});
 
 
 }
