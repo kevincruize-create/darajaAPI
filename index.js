@@ -55,6 +55,11 @@ const comment = require('./MCA/Offers/Comment')
 const del_comment = require('./MCA/Offers/Delete_comment')
 const disp_comment = require('./MCA/Offers/Display_Comment')
 
+//polls
+const vote = require('./MCA/Polls/Vote.js')
+const diplay_candidates = require('./MCA/Polls/Display_candidates.js')
+const disp_votes = require('./MCA/Polls/total_polls.js')
+
 const io = new Server(server, {
   cors: {
     origin: "*",
@@ -89,6 +94,11 @@ edit_offer(app)
  comment(app)
  del_comment(app)
  disp_comment(app)
+
+// votes
+vote(app)
+diplay_candidates(app)
+disp_votes(app)
 
 upvote_notf(app)
 post_notf(app)
